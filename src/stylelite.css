@@ -245,6 +245,7 @@ button.link {
     border: none;
     background: none;
     color: var(--theme);
+    margin:0;
 }
 
 button.link:hover {
