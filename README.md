@@ -66,8 +66,8 @@ It is RECOMMENDED you import **Stylelite** via a `main.css` or the like referenc
 
 | Var | Default | Description |
 |--|--|--|
-| --primary | steelblue | theme color |
-| --secondary | #404040 | theme color |
+| --primary | #5499C7 | theme color (overwritten by `--theme`) |
+| --secondary | #404040 | contrast color |
 | --size | 1rem | a universal size, margin, font-size, ect... |
 | --radius | .3rem | add some curves |
 | --foreground| #111 | foreground color |
@@ -76,7 +76,7 @@ It is RECOMMENDED you import **Stylelite** via a `main.css` or the like referenc
 | --light | #EEE | light accent color |
 | --dark | #222 | dark accent color |
 
-> `--theme` may make a return, but ingored unless set
+> `--theme` is an ignored color setting unless a user sets
 
 
 ### Themes

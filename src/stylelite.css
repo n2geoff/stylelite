@@ -9,8 +9,8 @@
     --light: #F0F0F0;
     --dark: #404040;
 
-    --default: #F0F0F0;
-    --primary: #5499C7; /* 0000EE */
+    --default: #EEE;
+    --primary: var(--theme, #5499C7); /* 0000EE */
     --secondary: #404040;
 
     --success: #198754;
@@ -46,7 +46,7 @@ label {
 
 ol, ul, li {margin-left: 1rem}
 
-section {margin: 1rem 0;}
+i {vertical-align: middle;}
 
 cite,strong {
     display: inline-block;
@@ -58,8 +58,8 @@ pre,code,kbd {
     font-family: monospace;
     font-size: smaller;
     padding: .25rem .5rem;
-    background: var(--default);
-    color: var(--foreground);
+    background: var(--light);
+    color: var(--dark);
 }
 
 abbr {
@@ -74,8 +74,6 @@ kbd {
     border-radius: var(--radius);
     text-transform: uppercase;
 }
-    
-i {vertical-align: middle;}
 
 select,option,textarea,input,header,footer,button,main,blockquote {padding: calc(var(--size)/2) var(--size)}
 
@@ -89,15 +87,22 @@ select,option,textarea,input {
     border-radius: var(--radius);
     margin-bottom: .5rem;
 }
+
+input:focus,textarea:focus,select:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
 select:hover {cursor: pointer;}
 
-h1 {font-size: 2.2rem}
-h2 {font-size: 1.8rem}
-h3 {font-size: 1.4rem}
+h1 {font-size: 2.2rem;margin: 3.4rem 0;}
+h2 {font-size: 1.8rem;margin: 2.2rem 0;}
+h3 {font-size: 1.4rem;margin: 1.8rem 0;}
 h4 {font-size: 1.2rem}
 h5 {font-size: 1.1rem}
 h6 {font-size: 1rem}
-h1,h2,h3,h4,h5,h6 {margin-top: 1rem;margin-bottom: .5rem;}
+h1,h2,h3,h4,h5,h6 {margin-bottom: .5rem;}
+h4,h5,h6{margin-top: 1rem}
 
 hr {margin: 1rem 0; border-color: var(--primary)}
 
@@ -106,8 +111,8 @@ blockquote {
     color: var(--foreground);
     font-style: italic;
     padding: calc(var(--size) * 1.5);
-    border: var(--default) 1px solid;
-    border-left: var(--default) 1rem solid;
+    border: var(--theme, var(--default)) 1px solid;
+    border-left: var(--theme, var(--default)) 1rem solid;
     border-radius: var(--radius);
 }
 
@@ -123,6 +128,11 @@ button:hover, input[type="reset"]:hover,input[type="submit"]:hover {
 button,input[type="submit"],input[type="reset"] {
     border: unset;
     box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+input[type="submit"] {
+    color: var(--light);
+    background: var(--primary);
 }
 
 a.button {padding: calc(var(--size)/2) var(--size);text-align: center;}
@@ -154,16 +164,15 @@ table {
     width: 100%;
 }
 
-tbody {
-    border-top: var(--default) 2px solid;
-    border-bottom: var(--default) 2px solid;
+thead,tfoot,tbody {
+    border-bottom: var(--theme, var(--default)) 2px solid;
 }
 
-th {text-align: left}
+th {text-align: left; color: var(--theme, var(--foreground))}
 
 th,td {
     padding: .25rem;
-    border-bottom: 1px solid var(--default);
+    border-bottom: 1px solid var(--theme, var(--default));
 }
 
 table.striped tbody>:nth-child(2n-1) {background: var(--default)}
@@ -257,6 +266,11 @@ blockquote.secondary {border-color: var(--secondary);}
 }
 
 .group {display: flex}
+.group > i {
+    line-height: 1.5rem;
+    margin-bottom: .5rem;
+    padding: .5rem 1rem;
+}
 
 .container {
     margin: 0 auto;
@@ -264,8 +278,8 @@ blockquote.secondary {border-color: var(--secondary);}
     max-width: 1140px;
 }
 
-.underline {border-bottom: currentColor 1px solid}
-.border {border: var(--default) 2px solid;border-radius: var(--radius);}
+.underline {border-bottom: var(--theme, currentColor) 1px solid}
+.border {border: var(--theme, var(--default)) 2px solid;border-radius: var(--radius);}
 .indent {margin-left: .25rem;}
 .pointer {cursor: pointer;}
 .center {align-self: center; justify-self: center;}
