@@ -1,0 +1,24 @@
+/* Old Stylelite Shim */
+
+:root {
+    --theme: #d69711;
+
+    /* real --theme (for now) */
+    --primary: #d69711;
+    --default: #d69711;
+}
+
+main {margin: 0 auto;}
+button {color: var(--light);background: var(--primary);}
+label.addon {
+    display: inline-block;
+    vertical-align: middle;
+    text-align: center;
+    color: var(--light);
+    background: var(--primary);
+    margin: 0 0 .5rem -2px;
+    min-width: fit-content;
+    padding: .5rem;
+}
+
+h1 {color: var(--primary)}

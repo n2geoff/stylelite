@@ -6,6 +6,12 @@
     max-width: 1140px;
 }
 
+.page {
+    display: grid;
+    min-height: 100%;
+    grid-template-rows: auto 1fr auto;
+}
+
 .row {
     display: flex;
     flex: 0 1 auto;
