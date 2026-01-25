@@ -39,7 +39,7 @@
     </main>
     <script>
 
-        const $ = document.querySelectorAll.bind(document);
+        const $ = (s) => Array.from(document.querySelectorAll(s));
 
         let tabs = $("[role='tabs'] a");
 

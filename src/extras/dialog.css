@@ -10,3 +10,7 @@ dialog {
     padding: calc(var(--size) * 2);
     max-width: 85%;
 }
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.8);
+} 
