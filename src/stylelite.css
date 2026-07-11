@@ -12,10 +12,6 @@
     --default: #DDD;
     --primary: var(--theme, #5499C7);
     --secondary: #404040;
-
-    --success: #198754;
-    --warning: #fbc02d;
-    --danger: #C62828;
 }
 
 [data-theme=dark] {
