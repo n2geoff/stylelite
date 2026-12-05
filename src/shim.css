@@ -10,6 +10,7 @@
 
 main {margin: 0 auto;}
 button {color: var(--light);background: var(--primary);}
+input[type="submit"],input[type="reset"] {width: 100%;}
 label.addon {
     display: inline-block;
     vertical-align: middle;
