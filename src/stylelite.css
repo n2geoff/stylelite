@@ -76,7 +76,6 @@ kbd {
 
 select,option,textarea,input,header,footer,button,main,blockquote {padding: calc(var(--size)/2) var(--size)}
 
-select,option,textarea,input {
 select,textarea,input {
     display: inline-block;
     box-sizing: border-box;
@@ -126,8 +125,6 @@ button:hover, input[type="reset"]:hover,input[type="submit"]:hover {
 }
 
 button,input[type="submit"],input[type="reset"] {
-    border: unset;
-    box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0.1);
     border: 1px solid transparent;
     box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0.3);
 }
@@ -145,8 +142,6 @@ a {display: inline-block;vertical-align: middle; color: var(--primary)}
 a:hover {color: var(--foreground)}
 a[name] {display: none;} /* fix anchors */
 
-input:user-invalid {
-    outline: 2px solid var(--danger);
 input:invalid:not(:placeholder-shown):not(:focus) {
     border: unset;
     outline: 2px solid var(--danger, #E74C3C);
@@ -160,7 +155,6 @@ input[type="radio"]{
 	height: 1rem;
 }
 
-*:disabled {background: #F0F0F0; }
 *:disabled {background: var(--light); }
 *:disabled:hover {cursor: not-allowed}
 
@@ -239,8 +233,6 @@ nav .brand {
     font-size: x-large;
 }
 
-nav a {text-decoration: none;}
-nav > ul > li > a:hover, .active {
 nav a {text-decoration: none;color: var(--primary)}
 nav > ul > li > a:hover, nav ul li a.active {
     margin-top: -1px; /* fix page bounce */
@@ -249,8 +241,6 @@ nav > ul > li > a:hover, nav ul li a.active {
 
 nav ul {display: flex;list-style-type: none;margin:0;padding:0; line-height: 2rem}
 nav ul li {padding:0rem .5rem;margin:0}
-nav ul li:first-child {margin-left:0;margin-left:0}
-nav a {text-decoration: none;color: var(--primary)}
 nav ul li:first-child {margin-left:0}
 
 /* Colors */
