@@ -12,6 +12,8 @@
     --default: #DDD;
     --primary: var(--theme, #5499C7);
     --secondary: #404040;
+    accent-color: var(--primary);
+    color-scheme: light;
 }
 
 [data-theme=dark] {
@@ -19,6 +21,7 @@
     --background: #222;
 
     --default: #444;
+    color-scheme: dark;
 }
 
 html, body {
