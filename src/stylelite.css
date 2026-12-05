@@ -47,12 +47,6 @@ ol, ul, li {margin-left: 1rem}
 
 i {vertical-align: middle;}
 
-cite,strong {
-    display: inline-block;
-    font-weight: bold;
-    padding: .5rem 0rem;
-}
-
 pre,code,kbd {
     font-family: monospace;
     font-size: smaller;
@@ -141,8 +135,6 @@ a.button {padding: calc(var(--size)/2) var(--size);text-align: center;}
 
 a {display: inline-block;vertical-align: middle; color: var(--primary)}
 a:hover {color: var(--foreground)}
-a[name] {display: none;} /* fix anchors */
-
 input:invalid:not(:placeholder-shown):not(:focus) {
     border: unset;
     outline: 2px solid var(--danger, #E74C3C);
