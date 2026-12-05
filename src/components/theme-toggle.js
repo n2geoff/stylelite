@@ -23,8 +23,9 @@ class ThemeToggle extends HTMLElement {
                 }
             </style>
             ${this.isLight
-                ? '<i class="ft-sun"></i>'
-                : '<i class="ft-moon"></i>'
+                ? '<i class="ft-moon"></i>'
+                : '<i class="ft-sun"></i>'
+
             }
         `;
     }
