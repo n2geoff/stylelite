@@ -11,12 +11,12 @@
 
     --default: #DDD;
     --primary: var(--theme, #5499C7);
-    --secondary: #404040;
+    --secondary: var(--dark);
     accent-color: var(--primary);
     color-scheme: light;
 }
 
-[data-theme=dark] {
+[data-theme="dark"] {
     --foreground: #FFF;
     --background: #222;
 
@@ -83,19 +83,23 @@ select,textarea,input {
 
 input:focus,textarea:focus,select:focus {
     border-color: var(--primary);
-    outline: none;
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+button:focus-visible,a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
 }
 
 select:hover {cursor: pointer;}
 
-h1 {font-size: 2.2rem;margin: 3.4rem 0;}
-h2 {font-size: 1.8rem;margin: 2.2rem 0;}
-h3 {font-size: 1.4rem;margin: 1.8rem 0;}
-h4 {font-size: 1.2rem}
-h5 {font-size: 1.1rem}
-h6 {font-size: 1rem}
-h1,h2,h3,h4,h5,h6 {margin-bottom: .5rem;}
-h4,h5,h6{margin-top: 1rem}
+h1 {font-size: 2.2rem;margin: 3.4rem 0 .5rem;}
+h2 {font-size: 1.8rem;margin: 2.2rem 0 .5rem;}
+h3 {font-size: 1.4rem;margin: 1.8rem 0 .5rem;}
+h4 {font-size: 1.2rem;margin: 1rem 0 .5rem;}
+h5 {font-size: 1.1rem;margin: 1rem 0 .5rem;}
+h6 {font-size: 1rem;margin: 1rem 0 .5rem;}
 
 hr {margin: 1rem 0; border-color: var(--primary)}
 
@@ -159,7 +163,10 @@ table {
     width: 100%;
 }
 
-thead,tfoot,tbody {
+/* wrap wide tables in this to allow horizontal scroll on small screens */
+.table-scroll {overflow-x: auto;}
+
+thead th,thead td,tfoot th,tfoot td {
     border-bottom: var(--theme, var(--default)) 2px solid;
 }
 
@@ -170,7 +177,7 @@ th,td {
     border-bottom: 1px solid var(--theme, var(--default));
 }
 
-table.striped tbody>:nth-child(2n-1) {background: var(--default)}
+table.striped tbody tr:nth-child(odd) {background: var(--light)}
 
 /* Details */
 
