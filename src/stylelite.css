@@ -120,7 +120,8 @@ blockquote {
 button {font-family: Verdana, Geneva, Tahoma, sans-serif;border-radius: var(--radius);}
 
 button:hover, input[type="reset"]:hover,input[type="submit"]:hover {
-    filter:brightness(94%) !important;
+    filter:brightness(94%);
+    border: 1px solid var(--foreground);
     cursor: pointer;
 }
 
