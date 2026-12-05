@@ -131,6 +131,10 @@
                     <button class="warning">.warning</button>
                     <button class="danger">.danger</button>
                 </p>
+                <blockquote>
+                    <strong>NOT INCLUDED: .success, .warning, .danger</strong>
+                    are examples found at <a href="../src/extras/colors.css">extras/colors.css</a>.
+                </blockquote>
             </section>
             <section>
                 <h2 id="nav" class="underline">Navigation</h2>
@@ -327,14 +331,25 @@
                         </tr>
                     </thead>
                     <tr>
+                        <th><code>--theme</code></th>
+                        <td>
+                            Overrides <em>--primary</em> and expands the theme color usage.
+                            <ul>
+                                <li>--primary for a few color accents</li>
+                                <li>--theme for a full themed accent</li>
+                            </ul>
+                        </td>
+                        <td>(no default)</td>
+                    </tr>
+                    <tr>
                         <th><code>--primary</code></th>
                         <td>Designing a site around primary theme color, set here</td>
                         <td><code>#5499C7</code></td>
                     </tr>
                     <tr>
                         <th><code>--radius</code></th>
-                        <td>Prefer rounded-corners, try <code>.4rem</code></td>
-                        <td><code>.3rem</code></td>
+                        <td>Prefer rounded-corners, try <code>--radius: .4rem</code>. The default is a squared style</td>
+                        <td><code>0rem</code></td>
                     </tr>
                 </table>
             </section>

@@ -1,7 +1,7 @@
-/*! Stylelite v:1.0.2 | MIT LICENSE | https://github.com/n2geoff/stylelite */
+/*! Stylelite v:1.1.0 | MIT LICENSE | https://github.com/n2geoff/stylelite */
 :root {
     --size: 1rem;
-    --radius: .3rem;
+    --radius: 0rem;
 
     --foreground: #111;
     --background: #FFF;
@@ -24,12 +24,13 @@
     color-scheme: dark;
 }
 
+*, *::before, *::after { box-sizing: border-box; }
+
 html, body {
     color: var(--foreground);
     background: var(--background);
     font-family: Verdana, Geneva, Tahoma, sans-serif;
-    font-size: 16px;
-    box-sizing: border-box;
+    font-size: 100%;
     margin: 0;
     padding: 0;
     letter-spacing: 0.0125em;
@@ -47,17 +48,14 @@ ol, ul, li {margin-left: 1rem}
 
 i {vertical-align: middle;}
 
+img, video, svg { max-width: 100%; height: auto }
+
 pre,code,kbd {
     font-family: monospace;
     font-size: smaller;
     padding: .25rem .5rem;
     background: var(--light);
     color: var(--dark);
-}
-
-abbr {
-    border-bottom: 1px dotted;
-    cursor: help;
 }
 
 kbd {
@@ -68,13 +66,18 @@ kbd {
     text-transform: uppercase;
 }
 
-select,option,textarea,input,header,footer,button,main,blockquote {padding: calc(var(--size)/2) var(--size)}
+abbr {
+    border-bottom: 1px dotted;
+    cursor: help;
+}
+
+select,option,textarea,input,header,footer,button,a.button,main,blockquote {padding: calc(var(--size)/2) var(--size)}
+
+/* form controls don't inherit fonts by default — opt back in once */
+button,input,select,textarea {font-family: inherit;font-size: 100%;}
 
 select,textarea,input {
     display: inline-block;
-    box-sizing: border-box;
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
-    font-size: 1rem;
     width: 100%;
     border: var(--default) 2px solid;
     border-radius: var(--radius);
@@ -115,11 +118,11 @@ blockquote {
 
 /* Buttons */
 
-button {font-family: Verdana, Geneva, Tahoma, sans-serif;border-radius: var(--radius);}
+button {border-radius: var(--radius);}
 
 button:hover, input[type="reset"]:hover,input[type="submit"]:hover {
     filter:brightness(94%);
-    border: 1px solid var(--foreground);
+    border-color: var(--foreground);
     cursor: pointer;
 }
 
@@ -135,12 +138,12 @@ input[type="submit"] {
     background: var(--primary);
 }
 
-a.button {padding: calc(var(--size)/2) var(--size);text-align: center;}
+a.button {text-align: center;}
 
 a {display: inline-block;vertical-align: middle; color: var(--primary)}
 a:hover {color: var(--foreground)}
 input:invalid:not(:placeholder-shown):not(:focus) {
-    border: unset;
+    border-color: transparent;
     outline: 2px solid var(--danger, #E74C3C);
 }
 
@@ -177,7 +180,7 @@ th,td {
     border-bottom: 1px solid var(--theme, var(--default));
 }
 
-table.striped tbody tr:nth-child(odd) {background: var(--light)}
+table.striped tbody tr:nth-child(odd) {background: light-dark(var(--light), var(--dark))}
 
 /* Details */
 
@@ -194,12 +197,11 @@ details[open] {
 }
 
 details>* {
-    box-sizing: border-box;
     padding: .5rem 1rem;
 }
 
 summary:hover {cursor: pointer;}
-details:not(summary):hover {cursor: default}
+details :not(summary):hover {cursor: default}
 
 /* Dialog */
 
@@ -233,7 +235,7 @@ nav .brand {
     font-size: x-large;
 }
 
-nav a {text-decoration: none;color: var(--primary)}
+nav a {text-decoration: none}
 nav > ul > li > a:hover, nav ul li a.active {
     margin-top: -1px; /* fix page bounce */
     border-bottom: currentColor 1px solid;
