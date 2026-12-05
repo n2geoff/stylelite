@@ -1,6 +1,6 @@
 {
   "name": "stylelite",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "a class-lite stylesheet on the light-side",
   "scripts": {
     "build": "npx csso-cli ./src/stylelite.css --comments first-exclamation --output ./dist/stylelite.min.css -s ./dist/stylelite.map"
