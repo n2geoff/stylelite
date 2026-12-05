@@ -153,6 +153,7 @@ input[type="radio"]{
 }
 
 *:disabled {background: #F0F0F0; }
+*:disabled {background: var(--light); }
 *:disabled:hover {cursor: not-allowed}
 
 /* Tables */
